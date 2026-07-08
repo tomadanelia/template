@@ -1,0 +1,172 @@
+1) authentication mechanism: app where user can authenticate by username and password.
+
+ASP.Net core web app (Model View COntroller)
+
+-solution explorer > controllers folder. (right click, add, controller , mvc controller empty) name it <<SecurityController>>.
+
+in this controller lets create action.
+
+  public IActionResult Login()
+  {
+      return View();
+  }
+
+-soulution explorer > views. add new folder named <<"Security">>, inside add empty view, name it <<Login>> and add inside..
+
+@using (Html.BeginForm(FormMethod.Post))
+{
+    <div>
+        @Html.TextBox("UID")
+    </div>
+    <div>
+        @Html.Password("PWD")
+    </div>
+    <div>
+        <input type="submit" value="OK"/>
+    </div>
+}
+
+in --program.cs-- file add :  app.UseAuthentication(); above UseAuthorization. & add: builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(); under builder...addcontrolerswithview()
+
+
+
+-----------------------------------
+2) call action of the server though post method from console app.    ASP.Net core web api (this is 2 projects in 1)
+
+in controllers add new controller (API)empty  - not mvc. i named it ValuesController.cs
+
+program.cs should be different. and also Swashbuckle.AspNetCore needs to be installed from nugetpackages.
+
+
+second one is console app. for client, just create program.cs i mean edit.
+
+
+----------------------------------------
+
+3) call server method server action using ajex methodology, use only get method, server action return json object and parsed by js, and should display parts not whole
+
+APS.Net core  web app (model view controller)
+
+use existing --homecontroller--.
+
+then go to views>home>--index--
+
+-------------------------------------
+
+4)  APS.Net core  web app (model view controller), 
+
+
+view>home> --indexview--
+
+
+--program.cs--
+
+--home controller--
+
+
+
+
+
+
+// 1. Reverse string
+String result = new string(info.Reverse().ToArray());
+
+// 2. Uppercase
+String result = info.ToUpper();
+
+// 3. Lowercase
+String result = info.ToLower();
+
+// 4. Count characters
+String result = info.Length.ToString();
+
+// 5. Count vowels
+int count = 0;
+foreach (char c in info.ToLower())
+    if ("aeiou".Contains(c))
+        count++;
+String result = count.ToString();
+
+// 6. Check palindrome
+String rev = new string(info.Reverse().ToArray());
+String result = (info == rev) ? "Palindrome" : "Not Palindrome";
+
+// 7. Square a number (input: "5")
+int x = int.Parse(info);
+String result = (x * x).ToString();
+
+// 8. Sum two numbers (input: "3,4")
+string[] p = info.Split(',');
+int x = int.Parse(p[0]);
+int y = int.Parse(p[1]);
+String result = (x + y).ToString();
+
+// 9. Multiply two numbers (input: "3,4")
+string[] p = info.Split(',');
+int x = int.Parse(p[0]);
+int y = int.Parse(p[1]);
+String result = (x * y).ToString();
+
+// 10. Larger of two numbers
+string[] p = info.Split(',');
+int x = int.Parse(p[0]);
+int y = int.Parse(p[1]);
+String result = Math.Max(x, y).ToString();
+
+// 11. Sort numbers (input: "5,2,9,1")
+int[] nums = info.Split(',').Select(int.Parse).ToArray();
+Array.Sort(nums);
+String result = string.Join(",", nums);
+
+// 12. Remove spaces
+String result = info.Replace(" ", "");
+
+// 13. Replace 'a' with '*'
+String result = info.Replace("a", "*");
+
+// 14. First character
+String result = info[0].ToString();
+
+// 15. Last character
+String result = info[info.Length - 1].ToString();
+
+// 16. Count words
+String result = info.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length.ToString();
+
+// 17. Even or odd (input: "8")
+int x = int.Parse(info);
+String result = (x % 2 == 0) ? "Even" : "Odd";
+
+// 18. Factorial (input: "5")
+int n = int.Parse(info);
+int fact = 1;
+for (int i = 1; i <= n; i++)
+    fact *= i;
+String result = fact.ToString();
+
+// 19. Absolute value
+int x = int.Parse(info);
+String result = Math.Abs(x).ToString();
+
+// 20. Square root
+double x = double.Parse(info);
+String result = Math.Sqrt(x).ToString();
+
+// 21. Power (input: "2,5")
+string[] p = info.Split(',');
+double a = double.Parse(p[0]);
+double b = double.Parse(p[1]);
+String result = Math.Pow(a, b).ToString();
+
+// 22. Trim spaces
+String result = info.Trim();
+
+// 23. Starts with A?
+String result = info.StartsWith("A") ? "Yes" : "No";
+
+// 24. Ends with Z?
+String result = info.EndsWith("Z") ? "Yes" : "No";
+
+// 25. Contains "abc"?
+String result = info.Contains("abc") ? "Yes" : "No";
+
